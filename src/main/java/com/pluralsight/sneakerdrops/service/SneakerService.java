@@ -52,4 +52,13 @@ public class SneakerService {
         // existing carries its id, so save runs an UPDATE on that row.
         return sneakerRepository.save(existing);
     }
+
+    public boolean delete(int id) {
+        if (!sneakerRepository.existsById(id)) {
+            return false;
+        }
+
+        sneakerRepository.deleteById(id);
+        return true;
+    }
 }
