@@ -58,4 +58,15 @@ public class SneakerController {
 
         return updated;
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable int id) {
+        boolean deleted = sneakerService.delete(id);
+
+        if (!deleted) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id " + id);
+        }
+
+        return ResponseEntity.noContent().build();
+    }
 }
