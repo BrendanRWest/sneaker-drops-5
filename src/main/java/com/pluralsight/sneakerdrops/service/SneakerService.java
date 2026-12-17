@@ -34,4 +34,22 @@ public class SneakerService {
         sneaker.setSneakerId(0);
         return sneakerRepository.save(sneaker);
     }
+
+    public Sneaker update(int id, Sneaker sneaker) {
+        Sneaker existing = sneakerRepository.findById(id).orElse(null);
+        if (existing == null) {
+            return null;
+        }
+
+        // PUT replaces the whole game, so every field is copied, not only the changed ones.
+        existing.setSneakerId(sneaker.getSneakerId());
+        existing.setBrand(sneaker.getBrand());
+        existing.setModel(sneaker.getModel());
+        existing.setPrice(sneaker.getPrice());
+        existing.setReleaseYear(sneaker.getReleaseYear());
+        existing.setLimitedEdition(sneaker.isLimitedEdition());
+
+        // existing carries its id, so save runs an UPDATE on that row.
+        return sneakerRepository.save(existing);
+    }
 }
